@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Big School Quiz</title>
+<style>
+body{
+font-family: Arial;
+background:#f4f6ff;
+padding:20px;
+}
+
+.question{
+background:white;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+box-shadow:0 0 5px rgba(0,0,0,0.1);
+}
+
+button{
+display:block;
+margin:5px 0;
+padding:10px;
+width:100%;
+border:none;
+background:#e0e7ff;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#c7d2fe;
+}
+
+.correct{background:#86efac;}
+.wrong{background:#fca5a5;}
+
+#score{
+font-size:22px;
+margin-top:20px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📚 Ultimate School Quiz</h1>
+
+<div id="quiz"></div>
+
+<button onclick="showScore()">Finish Quiz</button>
+
+<div id="score"></div>
+
+<script>
+
+let score = 0;
+
+const questions = [
+
+{q:"Science: What is a key fact about the importance of plants?",
+a:["They make oxygen","They eat animals","They move around","They glow"],
+correct:0},
+
+{q:"Science: What is a plant organ?",
+a:["Root","Stone","Water","Air"],
+correct:0},
+
+{q:"Science: Which is a human organ?",
+a:["Heart","Chair","Book","Rock"],
+correct:0},
+
+{q:"Science: What does the skeleton do?",
+a:["Supports the body","Makes food","Breathes","Digests food"],
+correct:0},
+
+{q:"Science: What do joints do?",
+a:["Connect bones","Make blood","Grow hair","Digest food"],
+correct:0},
+
+{q:"Science: What do muscles do?",
+a:["Help movement","Make light","Make oxygen","Create bones"],
+correct:0},
+
+{q:"Science: What is a living organism?",
+a:["Something that grows and lives","A rock","A chair","A cloud"],
+correct:0},
+
+{q:"Science: What is a microorganism?",
+a:["Tiny living thing","Large animal","Mountain","Tree"],
+correct:0},
+
+{q:"Science: What is a cell?",
+a:["Smallest unit of life","A bone","A rock","A river"],
+correct:0},
+
+{q:"Science: What are tissues?",
+a:["Groups of cells","Groups of rocks","Groups of bones","Groups of clouds"],
+correct:0},
+
+{q:"Math: Which is a whole number?",
+a:["5","2.5","1/2","-3.4"],
+correct:0},
+
+{q:"Math: What is a factor of 12?",
+a:["3","5","7","11"],
+correct:0},
+
+{q:"Math: What is a ratio?",
+a:["Comparison of two numbers","A triangle","A shape","A decimal"],
+correct:0},
+
+{q:"Math: Which is a prime number?",
+a:["7","8","9","10"],
+correct:0},
+
+{q:"Math: What is 2³?",
+a:["8","6","4","2"],
+correct:0},
+
+{q:"Math: How many degrees are in a triangle?",
+a:["180","90","360","45"],
+correct:0},
+
+{q:"Math: What shape has three sides?",
+a:["Triangle","Circle","Square","Rectangle"],
+correct:0},
+
+{q:"Math: What shape has no corners?",
+a:["Circle","Square","Triangle","Hexagon"],
+correct:0},
+
+{q:"Math: What is symmetry?",
+a:["Matching halves","Random shape","Broken shape","Moving shape"],
+correct:0},
+
+{q:"English: Which is a noun?",
+a:["Dog","Run","Quickly","Blue"],
+correct:0},
+
+{q:"English: Which is a verb?",
+a:["Run","Dog","Blue","Happy"],
+correct:0},
+
+{q:"English: Which is an adjective?",
+a:["Beautiful","Run","Dog","Jump"],
+correct:0},
+
+{q:"English: Which is a full sentence?",
+a:["The dog runs.","Dog run.","Runs dog.","Run."],
+correct:0},
+
+{q:"English: Which shows punctuation?",
+a:["Hello!","Hello","Hello hello","Hello hello hello"],
+correct:0},
+
+{q:"English: What is poetry?",
+a:["Writing with rhythm","Math equations","A map","A list"],
+correct:0},
+
+{q:"English: What is figurative language?",
+a:["Creative comparison","Math symbols","Numbers","Science words"],
+correct:0},
+
+{q:"English: What is a novel?",
+a:["Long story book","Short sentence","Math problem","Dictionary"],
+correct:0},
+
+{q:"NIMH: Who helps the rats?",
+a:["Mrs. Frisby","The farmer","The cat","The crow"],
+correct:0},
+
+{q:"NIMH: What do the rats plan?",
+a:["An escape","A party","A war","A race"],
+correct:0},
+
+{q:"NIMH: What usually starts the story conflict?",
+a:["A problem arises","Everyone sleeps","Nothing happens","They win immediately"],
+correct:0}
+
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item,index)=>{
+
+let div = document.createElement("div");
+div.className="question";
+
+let title = document.createElement("h3");
+title.innerText = (index+1)+". "+item.q;
+
+div.appendChild(title);
+
+item.a.forEach((answer,i)=>{
+
+let btn = document.createElement("button");
+btn.innerText = answer;
+
+btn.onclick = function(){
+
+if(i===item.correct){
+btn.classList.add("correct");
+score++;
+}
+else{
+btn.classList.add("wrong");
+}
+
+};
+
+div.appendChild(btn);
+
+});
+
+quiz.appendChild(div);
+
+});
+
+function showScore(){
+document.getElementById("score").innerText =
+"Your Score: "+score+" / "+questions.length;
+}
+
+</script>
+
+</body>
+</html>
